@@ -1,0 +1,54 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.blida.flowboard'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.blida.flowboard"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        debugStable {
+            def ks = System.getenv("DEBUG_KEYSTORE")
+            if (ks != null && ks != "") {
+                storeFile file(ks)
+                storePassword System.getenv("DEBUG_KEYSTORE_PASSWORD") ?: "android"
+                keyAlias System.getenv("DEBUG_KEY_ALIAS") ?: "flowboard"
+                keyPassword System.getenv("DEBUG_KEY_PASSWORD") ?: "android"
+                storeType "PKCS12"
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            def ks = System.getenv("DEBUG_KEYSTORE")
+            if (ks != null && ks != "" && file(ks).exists()) {
+                signingConfig signingConfigs.debugStable
+            }
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            def ks = System.getenv("DEBUG_KEYSTORE")
+            if (ks != null && ks != "" && file(ks).exists()) {
+                signingConfig signingConfigs.debugStable
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+}

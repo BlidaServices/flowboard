@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">FlowBoard</string>
+    <string name="subtype_en">English (AZERTY)</string>
+    <string name="subtype_ar">العربية</string>
+    <string name="settings_title">FlowBoard Settings</string>
+    <string name="theme_title">Theme</string>
+    <string name="theme_carbon">Carbon</string>
+    <string name="theme_crimson">Crimson</string>
+    <string name="theme_slate">Slate</string>
+    <string name="theme_sand">Sand</string>
+    <string name="height_title">Keyboard height</string>
+    <string name="action_select_all">Select all</string>
+    <string name="action_cut">Cut</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_paste">Paste</string>
+</resources>

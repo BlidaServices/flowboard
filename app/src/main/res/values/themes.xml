@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.FlowBoard" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#2B2B2B</item>
+        <item name="colorSecondary">#B71C1C</item>
+    </style>
+</resources>
